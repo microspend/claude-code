@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "microspend": {
+      "type": "http",
+      "url": "${MICROSPEND_URL:-https://microspend.dev}/mcp",
+      "headers": { "Authorization": "Bearer ${MICROSPEND_TOKEN:-}" }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "microspend",
+  "description": "MicroSpend for Claude Code: check your hosting bill and your code together.",
+  "owner": {
+    "name": "Suryaprakash Shanmugam",
+    "url": "https://microspend.dev"
+  },
+  "plugins": [
+    {
+      "name": "microspend",
+      "source": "./plugins/microspend",
+      "description": "Checks your code and your hosting bill together: what costs money, what it likely costs, and whether it's worth fixing. Estimates what a change adds before it ships.",
+      "homepage": "https://microspend.dev/setup",
+      "license": "MIT"
+    }
+  ]
+}
