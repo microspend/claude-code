@@ -8,36 +8,18 @@ Describe the change after the command, or leave it out to use your uncommitted w
 
 Both run only when you type them.
 
-## Install
+## Set it up
 
-You need Claude Code and Git. In Claude Code:
-
-```text
-/plugin marketplace add microspend/claude-code
-/plugin install microspend@microspend
-```
-
-Then type `/microspend:check` in your project.
-
-To update or remove it, type `/plugin`, open `microspend` on the Installed tab, and choose "Update now" or "Uninstall".
-Uninstalling deletes the saved token here. Remove it on your account page too.
-Automatic updates are off until you turn them on for the `microspend` marketplace, on the Marketplaces tab.
+The [setup page](https://microspend.dev/setup) has every step: adding MicroSpend to Claude Code, connecting your plan, and
+updating or removing it later. Then type `/microspend:check` in your project.
 
 ## Your token
 
-Only the plan needs one. Make a token on your [MicroSpend account page](https://microspend.dev/account). Then type this in
-Claude Code, paste the token where it asks, and start a new session:
+Only the plan needs one. Make a token on your [MicroSpend account page](https://microspend.dev/account), then follow step 3 of
+the [setup page](https://microspend.dev/setup). Claude Code asks for the token, hides it as you paste it, and keeps it in its own
+secure store. Treat it like a password: don't paste it into a chat or save it in a repository.
 
-```text
-/plugin configure microspend@microspend
-```
-
-Claude Code hides the token as you paste it and keeps it in its own credential store. Treat it like a password: don't paste it
-into a chat or save it in a repository. If it stops working, remove it on your account page, make a new one and run the
-command again. To go back to the free checks, uninstall the package and install it again: that deletes the saved token.
-
-**Updating from 1.0?** That version read the token from your Claude Code settings file. This one doesn't, so set it again with the
-command above and take the old line out of the file.
+**Updating from 1.0?** That version looked for the token in another place, so set it again.
 
 ## What is sent to MicroSpend
 

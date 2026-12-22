@@ -17,7 +17,7 @@ Say this before you start, in your own short words, and keep every fact in it:
 - MicroSpend receives only usage figures and setting choices: numbers, the name of a meter, on or off. Their
   MicroSpend token is sent too, so MicroSpend knows which account is asking.
 - The estimate is part of the MicroSpend plan. It needs the plan, and their token saved in this package's settings
-  (`/plugin configure microspend@microspend`). Without them MicroSpend gives no figure. Ask whether to
+  (step 3 of the setup page on microspend.dev). Without them MicroSpend gives no figure. Ask whether to
   go on if they say they don't have them.
 - MicroSpend can't see their traffic, so the answer is only as good as the figures you agree on together.
 - Like any Claude Code session, what you read goes to their model provider.
@@ -73,8 +73,8 @@ If it says that the estimate is part of the plan, or that the plan is paused, te
 try again, and don't estimate a price yourself.
 
 If a tool says that it doesn't recognise the token, tell the user what it said and stop. Never print the user's
-MicroSpend token, look for it in a file, or ask the user to paste it here. To set a new one, they type
-`/plugin configure microspend@microspend` themselves and start a new session.
+MicroSpend token, look for it in a file, or ask the user to paste it here. To set a new one, they follow
+step 3 of the setup page on microspend.dev themselves and start a new session.
 
 ## Step 4. Report
 

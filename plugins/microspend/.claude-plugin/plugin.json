@@ -1,13 +1,19 @@
 {
   "name": "microspend",
-  "version": "1.1.1",
+  "displayName": "MicroSpend",
+  "version": "1.1.2",
   "description": "Checks your code and your hosting bill together: what costs money, what it likely costs, and whether it's worth fixing. Estimates what a change adds before it ships.",
   "author": {
     "name": "Suryaprakash Shanmugam"
   },
   "homepage": "https://microspend.dev/setup",
+  "documentationUrl": "https://microspend.dev/setup",
+  "supportUrl": "https://microspend.dev/faq",
+  "repository": "https://github.com/microspend/claude-code",
   "license": "MIT",
+  "keywords": ["hosting costs", "vercel", "supabase", "budgeting"],
   "privacyPolicyUrl": "https://microspend.dev/privacy",
+  "termsOfServiceUrl": "https://microspend.dev/terms",
   "userConfig": {
     "token": {
       "type": "string",

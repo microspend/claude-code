@@ -41,8 +41,8 @@ findings and say that MicroSpend couldn't be reached. Offer step 3, which doesn'
 MicroSpend's part from memory.
 
 If a tool says that it doesn't recognise the token, tell the user what it said, show the scan's findings, and stop.
-Never print the user's MicroSpend token, look for it in a file, or ask the user to paste it here. To set a new one, they type
-`/plugin configure microspend@microspend` themselves and start a new session.
+Never print the user's MicroSpend token, look for it in a file, or ask the user to paste it here. To set a new one, they follow
+step 3 of the setup page on microspend.dev themselves and start a new session.
 
 ## Step 3. Offer to look at the settings
 
@@ -61,12 +61,12 @@ also hold environment variables and secrets. Never ask for a token, or for a scr
 If they have the Vercel CLI and are signed in (`vercel whoami` shows it), offer one more thing as a separate choice:
 `vercel billing usage --group-by project` shows this billing period's cost so far, by project. Say what it reads before you run
 it. If the project belongs to another team, ask for the team's name and add `--scope <team>`. Run no other `vercel` command in
-this step. Never install the CLI or sign in for the user.
+this step. If they don't have the CLI or aren't signed in, skip this: never set it up or sign in for the user.
 
 Also look for `ignoreCommand` in this repository's `vercel.json`. If it's there, it wins over the Ignored Build Step setting.
 
-**Supabase.** Ask the user whether the spend cap is on. It's under Cost Control on their organization's billing page:
-https://supabase.com/dashboard/org/_/billing.
+**Supabase.** Ask the user whether the spend cap is on. It's in Supabase's dashboard, on their organization's
+billing page, under Cost Control.
 
 What the answers mean:
 
@@ -179,7 +179,7 @@ Rules for the report:
   you, such as their plan with a vendor that isn't on the bill, say that it is assumed.
 - When a question went unanswered, say that the user skipped it, not that you didn't ask.
 - When a fix is marked available, say that a step-by-step fix exists, and that its page says how it was checked. If the reply has `saved`, the user has the
-  plan: it is on their MicroSpend account page, under Fixes, to read or download. Otherwise it comes with the
+  plan: it is on their MicroSpend account page, under Fixes, to read or save as a file. Otherwise it comes with the
   MicroSpend plan. When a fix isn't available, say that there is no step-by-step fix yet. Don't write steps and call them
   MicroSpend's.
 - If a reason key isn't in reference.md, show the key and say that you don't have its text.
