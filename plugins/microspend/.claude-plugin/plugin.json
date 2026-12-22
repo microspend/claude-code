@@ -1,10 +1,19 @@
 {
   "name": "microspend",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Checks your code and your hosting bill together: what costs money, what it likely costs, and whether it's worth fixing. Estimates what a change adds before it ships.",
   "author": {
     "name": "Suryaprakash Shanmugam"
   },
   "homepage": "https://microspend.dev/setup",
-  "license": "MIT"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://microspend.dev/privacy",
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "MicroSpend token (optional)",
+      "description": "Only the MicroSpend plan needs one. Make it on your account page at microspend.dev/account. Leave this empty for the free checks.",
+      "sensitive": true
+    }
+  }
 }

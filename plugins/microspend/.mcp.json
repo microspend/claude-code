@@ -2,8 +2,8 @@
   "mcpServers": {
     "microspend": {
       "type": "http",
-      "url": "${MICROSPEND_URL:-https://microspend.dev}/mcp",
-      "headers": { "Authorization": "Bearer ${MICROSPEND_TOKEN:-}" }
+      "url": "https://microspend.dev/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.token}" }
     }
   }
 }
