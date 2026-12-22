@@ -1,7 +1,6 @@
 ---
 description: Estimate what a change adds to the Vercel or Supabase bill before it ships, as a monthly range from dated prices.
 disable-model-invocation: true
-allowed-tools: Bash(git ls-files:*) Bash(git diff:*)
 disallowed-tools: Edit Write NotebookEdit
 ---
 
@@ -17,8 +16,9 @@ Say this before you start, in your own short words, and keep every fact in it:
 - You read the code here, in their own Claude Code session. Their code is never sent to MicroSpend.
 - MicroSpend receives only usage figures and setting choices: numbers, the name of a meter, on or off. Their
   MicroSpend token is sent too, so MicroSpend knows which account is asking.
-- The estimate is part of the MicroSpend plan. It needs the plan, and their token set as `MICROSPEND_TOKEN`. Without
-  them MicroSpend gives no figure. Ask whether to go on if they say they don't have them.
+- The estimate is part of the MicroSpend plan. It needs the plan, and their token saved in this package's settings
+  (`/plugin configure microspend@microspend`). Without them MicroSpend gives no figure. Ask whether to
+  go on if they say they don't have them.
 - MicroSpend can't see their traffic, so the answer is only as good as the figures you agree on together.
 - Like any Claude Code session, what you read goes to their model provider.
 
@@ -72,8 +72,9 @@ estimate a price yourself.
 If it says that the estimate is part of the plan, or that the plan is paused, tell the user what it said and stop. Don't
 try again, and don't estimate a price yourself.
 
-If a tool says that it doesn't recognise the token, tell the user what it said and stop. Never print
-`MICROSPEND_TOKEN`, look for it in a file, or ask the user to paste it here.
+If a tool says that it doesn't recognise the token, tell the user what it said and stop. Never print the user's
+MicroSpend token, look for it in a file, or ask the user to paste it here. To set a new one, they type
+`/plugin configure microspend@microspend` themselves and start a new session.
 
 ## Step 4. Report
 

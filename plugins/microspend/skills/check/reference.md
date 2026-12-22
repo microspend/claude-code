@@ -31,6 +31,7 @@
 | `BM-08` | Vercel seats |
 | `BM-09` | Neon compute |
 | `BM-10` | Supabase image transformations |
+| `BM-11` | Vercel builds |
 
 ## Findings (`recipeId`)
 
@@ -47,6 +48,7 @@ Use "what it asks" for `do` and `optional`, and "the move" for `dont`.
 | `RC-07` | Move hosting to Cloudflare Workers, keeping Next.js and your Postgres | Vercel → Workers |
 | `RC-08` | Move Supabase Postgres to Cloudflare D1 | Supabase → D1 |
 | `RC-09` | Move auth from Clerk to Better Auth | Clerk → Better Auth |
+| `RC-10` | Use a smaller Vercel build machine, and build only the branches you need | Vercel build settings |
 
 ## What needs a look (`alerts`)
 
@@ -121,4 +123,5 @@ This advice is free, so give it in full for the vendors in use:
 | `G-47` | This move needs your domain's DNS on Cloudflare, and yours isn't there, so it doesn't fit yet. |
 | `G-47.unknown` | Tell us whether your domain's DNS is on Cloudflare: this move needs it. |
 | `RC-04.headroom` | Check compute headroom in Supabase's usage reports and answer the question to firm up this range. |
+| `RC-10.machine` | Check which build machine your projects use, in Vercel's settings under Build and Deployment, and answer the question to firm up this range. |
 | `RC-08.offer_rc07_keep_postgres` | Keep Postgres instead: Workers can reach it through Hyperdrive. |

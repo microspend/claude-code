@@ -1,7 +1,7 @@
 # MicroSpend for Claude Code
 
-`/microspend:check` scans your repository for code that likely drives your hosting bill, and can check it against your
-real Vercel or Supabase bill. It's free and needs no account.
+`/microspend:check` scans your repository for code that likely drives your hosting bill. It can also look at the Vercel and
+Supabase settings that often cause one, and check your real bill. It's free and needs no account.
 
 `/microspend:cost` estimates what a change adds to your Vercel Pro or Supabase Pro bill each month, before it ships.
 Describe the change after the command, or leave it out to use your uncommitted work. It comes with the MicroSpend plan.
@@ -20,22 +20,24 @@ You need Claude Code and Git. In Claude Code:
 Then type `/microspend:check` in your project.
 
 To update or remove it, type `/plugin`, open `microspend` on the Installed tab, and choose "Update now" or "Uninstall".
-After uninstalling, take the token out of the file below and remove it on your account page.
+Uninstalling deletes the saved token here. Remove it on your account page too.
 Automatic updates are off until you turn them on for the `microspend` marketplace, on the Marketplaces tab.
 
 ## Your token
 
-Only the plan needs one. Open `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\settings.json`). Installing has
-already put settings in this file. Keep them, and paste this line right after the first `{`:
+Only the plan needs one. Make a token on your [MicroSpend account page](https://microspend.dev/account). Then type this in
+Claude Code, paste the token where it asks, and start a new session:
 
 ```text
-"env": { "MICROSPEND_TOKEN": "your token" },
+/plugin configure microspend@microspend
 ```
 
-If the file already has an `env` part, add only `"MICROSPEND_TOKEN": "your token",` inside it. Then make a token on your
-[MicroSpend account page](https://microspend.dev/account), put it in place of `your token`, save the file and start a new
-Claude Code session. Treat the token like a password: don't paste it into a chat or save it in a
-repository. If it stops working, remove it there and make a new one.
+Claude Code hides the token as you paste it and keeps it in its own credential store. Treat it like a password: don't paste it
+into a chat or save it in a repository. If it stops working, remove it on your account page, make a new one and run the
+command again. To go back to the free checks, uninstall the package and install it again: that deletes the saved token.
+
+**Updating from 1.0?** That version read the token from your Claude Code settings file. This one doesn't, so set it again with the
+command above and take the old line out of the file.
 
 ## What is sent to MicroSpend
 
@@ -47,8 +49,15 @@ repository. If it stops working, remove it there and make a new one.
 - Your token, if you set one, so MicroSpend knows which account is asking. Claude Code can connect to MicroSpend when it
   starts, in any project, and sends the token then too.
 
-Your code is never sent to MicroSpend. Like any Claude Code session, what Claude reads goes to your model provider,
-and that includes an invoice if you point it to one.
+Your code is never sent to MicroSpend, and neither are the settings and costs that the settings check reads. If you also check a
+bill, your build machine can be one of the answers you approve. Like any Claude Code session, what Claude reads goes to your model
+provider. That includes an invoice if you point it to one, and those settings and costs.
+
+## The settings check
+
+It's optional, and it runs through your own Vercel CLI, if you have it and are signed in. Claude shows each command first and
+changes nothing. Vercel's reply about a project can hold environment variables, so a small script in this package,
+`skills/check/settings.mjs`, shows Claude only four build settings. Without the CLI, Claude asks you instead.
 
 [Privacy](https://microspend.dev/privacy) · [Setup help](https://microspend.dev/setup) · MIT licence
 
