@@ -17,7 +17,8 @@ Say this before you start, in your own short words, and keep every fact in it:
 - MicroSpend receives the names of the cost patterns you find and which vendors they use. If they choose to check a
   bill, it also receives the bill lines, the names and versions of known packages, and the answers they approve. If they set a MicroSpend token, it is sent too, so
   MicroSpend knows which account is asking.
-- If they choose the settings check, you read a few settings through their own Vercel CLI. MicroSpend doesn't receive them.
+- If they choose the settings check, they look up a few settings and tell you. You can also read their costs so far through their
+  own Vercel CLI, if they say yes. MicroSpend receives neither, except the build machine, if they approve it with a bill.
 - Like any Claude Code session, what you read goes to their model provider. That includes an invoice, if they point
   you to one, and the settings and costs that step 3 reads.
 
@@ -48,24 +49,19 @@ Never print the user's MicroSpend token, look for it in a file, or ask the user 
 Some of the costliest causes are settings, not code. If the project is on Vercel or Supabase, ask the user whether to look
 at them now. It's free, needs no bill and changes nothing. Skipping is fine: go to step 4.
 
-**Vercel.** Use only the user's own signed-in Vercel CLI. Before you run anything, show the commands below and say what each
-one reads. Run no other `vercel` command in this step, and never one that sets, updates, adds or removes something. Never install
-the CLI, sign in for the user, or ask for a token. Don't use Vercel's MCP server here: its reply isn't filtered.
+**Vercel.** Ask the user to open Vercel and tell you these, in one message. They can skip any of them:
 
-1. `vercel whoami` shows whether the CLI is signed in. If it isn't there or isn't signed in, say so and ask the questions
-   below instead.
-2. `vercel api /v9/projects/<project> | node "${CLAUDE_SKILL_DIR}/settings.mjs" project` reads four build settings of one project.
-   The project's name is in `.vercel/project.json` if the folder is linked. If not, ask for it. Never run this command without the part
-   after the `|`: Vercel's full reply can hold environment variables and secrets, and `settings.mjs` prints only the four settings.
-3. `vercel billing budgets list | node "${CLAUDE_SKILL_DIR}/settings.mjs" budgets` lists the budgets, and whether each one pauses. Keep the
-   part after the `|` here too: it takes out webhook addresses.
-4. `vercel billing usage --group-by project` shows this billing period's cost so far, by project. Offer it as a separate choice.
+- In the project's Settings, under Build and Deployment: the build machine, whether on-demand concurrent builds are on, and
+  whether an Ignored Build Step is set.
+- In the team's Settings, under Billing, then Spend Management: whether there is a budget, and whether it pauses production.
 
-If the project belongs to another team, ask for the team's name and add `--scope <team>` after `vercel`. If a command fails, or a
-setting is "not given", don't try another way to read it. Ask the user to look:
+Don't read these settings yourself, through `vercel api`, another `vercel` command or Vercel's MCP server: a project's reply can
+also hold environment variables and secrets. Never ask for a token, or for a screenshot of a page that shows secrets.
 
-- Build machine, on-demand concurrent builds and Ignored Build Step: the project's Settings, under Build and Deployment.
-- Budget, and whether it pauses production: the team's Settings, under Billing, then Spend Management.
+If they have the Vercel CLI and are signed in (`vercel whoami` shows it), offer one more thing as a separate choice:
+`vercel billing usage --group-by project` shows this billing period's cost so far, by project. Say what it reads before you run
+it. If the project belongs to another team, ask for the team's name and add `--scope <team>`. Run no other `vercel` command in
+this step. Never install the CLI or sign in for the user.
 
 Also look for `ignoreCommand` in this repository's `vercel.json`. If it's there, it wins over the Ignored Build Step setting.
 
@@ -76,10 +72,10 @@ What the answers mean:
 
 - **Build machine.** "turbo" and "enhanced" cost more per minute than "standard". A bigger machine can also finish sooner, so say
   "worth comparing", not "wrong". "elastic" lets Vercel choose the size, and it can go up as well as down.
-- **Ignored Build Step.** "no rule" means that every push builds, on every branch, unless preview deployments are off. "a rule is
-  set" means that someone chose what to build: leave it alone.
-- **On-demand concurrent builds.** "every build at once" means that several quick pushes to one branch each run their own build.
-  With "one build per branch", Vercel skips the ones in between. "off" already skips them.
+- **Ignored Build Step.** With none set, every push builds, on every branch, unless preview deployments are off. If one is
+  set, someone chose what to build: leave it alone.
+- **On-demand concurrent builds.** When every build runs at once, several quick pushes to one branch each run their own build.
+  With one build per branch, Vercel skips the ones in between. Off already skips them.
 - **Budget.** With none, nothing warns the user before the invoice. A budget that doesn't pause only sends alerts. One that
   pauses takes the site offline at that amount until someone resumes it by hand, so it's a choice, not a must.
 - **Spend cap.** Off means that usage over the plan's quota is charged. On means that it's restricted instead. It never covers
