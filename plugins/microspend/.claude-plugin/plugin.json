@@ -1,6 +1,6 @@
 {
   "name": "microspend",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Checks your code and your hosting bill together: what costs money, what it likely costs, and whether it's worth fixing. Estimates what a change adds before it ships.",
   "author": {
     "name": "Suryaprakash Shanmugam"

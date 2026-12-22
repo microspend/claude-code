@@ -49,15 +49,15 @@ command above and take the old line out of the file.
 - Your token, if you set one, so MicroSpend knows which account is asking. Claude Code can connect to MicroSpend when it
   starts, in any project, and sends the token then too.
 
-Your code is never sent to MicroSpend, and neither are the settings and costs that the settings check reads. If you also check a
+Your code is never sent to MicroSpend, and neither are the settings and costs from the settings check. If you also check a
 bill, your build machine can be one of the answers you approve. Like any Claude Code session, what Claude reads goes to your model
 provider. That includes an invoice if you point it to one, and those settings and costs.
 
 ## The settings check
 
-It's optional, and it runs through your own Vercel CLI, if you have it and are signed in. Claude shows each command first and
-changes nothing. Vercel's reply about a project can hold environment variables, so a small script in this package,
-`skills/check/settings.mjs`, shows Claude only four build settings. Without the CLI, Claude asks you instead.
+It's optional. Claude asks you about a few settings that can raise a bill, such as Vercel's build machine or a missing budget, and
+says where to find each one. If you use the Vercel CLI, Claude can also show this period's cost so far by project, after telling
+you what the command reads. It changes nothing.
 
 [Privacy](https://microspend.dev/privacy) · [Setup help](https://microspend.dev/setup) · MIT licence
 
